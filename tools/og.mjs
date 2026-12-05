@@ -2,7 +2,7 @@
 // Se corre en GitHub Actions, donde cargan las tipografías de Google.
 import { chromium } from 'playwright';
 import { resolve } from 'node:path';
-const imgs = { 'webs': 'img/og-webs.jpg', 'precios-web': 'img/og-precios-web.jpg' };
+const imgs = { 'webs': 'img/og-webs.jpg', 'precios-web': 'img/og-precios-web.jpg', 'arranquemos': 'img/og-arranquemos.jpg' };
 const browser = await chromium.launch();
 for (const [name, out] of Object.entries(imgs)) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

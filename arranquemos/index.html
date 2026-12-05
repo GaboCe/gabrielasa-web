@@ -9,6 +9,15 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Cargá la información de tu negocio para que arranquemos tu página web.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arranquemos tu página · Gabriel Asa">
+<meta property="og:description" content="Contame de tu negocio y subí tus fotos, videos y logo en un solo lugar. Son 7 pasos y unos 15 minutos.">
+<meta property="og:url" content="https://gabrielasa.com.ar/arranquemos/">
+<meta property="og:image" content="https://gabrielasa.com.ar/img/og-arranquemos.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&display=swap">
@@ -44,9 +53,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .hero{padding-block:40px 48px}
 .hero-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;color:var(--muted);border-bottom:1px dashed var(--rule);padding-bottom:14px}
 .hero h1{font-size:clamp(3.2rem,13vw,7.5rem);line-height:.9;margin-top:22px}
-.sticker{display:inline-block;background:var(--web);color:var(--ink);padding:.02em .14em .06em;transform:rotate(-2deg)}
+.sticker{display:inline-block;background:var(--web);color:var(--ink);padding:.06em .14em .06em;transform:rotate(-2deg);margin-top:.16em}
 .lead{font-size:1.15rem;color:var(--muted);max-width:56ch;margin-top:26px}
 .lead strong{color:var(--fg);font-weight:600}
+.arranque{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.arranque .lbl{color:var(--muted);font-size:.75rem}
+.btn.go{background:var(--web);border-color:var(--web);color:var(--ink);text-decoration:none}
+.btn.go:hover{box-shadow:3px 3px 0 var(--fg)}
 .steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
 .steps li{counter-increment:s;display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--rule);padding-top:18px;color:var(--muted);font-size:.92rem}
 .steps li::before{content:counter(s);font-family:var(--display);font-size:2rem;line-height:1;color:var(--web)}
@@ -78,7 +91,12 @@ input[type=text],input[type=email],input[type=tel],input[type=url],input[type=da
   width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper-2);border:0;border-bottom:2px solid var(--ink);padding:10px 12px;border-radius:0;color-scheme:light}
 textarea{min-height:96px;resize:vertical}
 input:focus,textarea:focus,select:focus{outline:none;border-bottom-color:var(--web);background:#fff}
-input::placeholder,textarea::placeholder{color:#8a8e96}
+input::placeholder,textarea::placeholder{color:#686d76}
+.f.falta > label,.f.falta > .q{color:#c2185b}
+.f.falta input,.f.falta textarea{border-bottom-color:var(--web);background:#ffe3ee}
+.f.falta .chips span{border-color:var(--web)}
+.f .aviso{display:none;color:#c2185b;font-weight:700;font-size:.82rem}
+.f.falta .aviso{display:block}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative;cursor:pointer}
@@ -111,6 +129,9 @@ input::placeholder,textarea::placeholder{color:#8a8e96}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-stretch:110%;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1rem;padding:16px 24px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--web)}
 .msg{margin:0 20px 24px;border:3px solid var(--web);padding:16px 18px;font-weight:600}
+.msg-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.sm{padding:11px 16px;font-size:.85rem}
+.btn.ghost{background:transparent;color:var(--ink)}
 .msg strong{font-family:var(--display);font-weight:400;font-size:1.4rem;text-transform:uppercase;display:block;color:var(--web)}
 
 .pasos{border-top:1px solid var(--rule);background:var(--ink-2)}
@@ -131,6 +152,11 @@ fieldset{scroll-margin-top:120px}
 .dudas{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;background:var(--wa);color:#04140a;border:2px solid var(--ink);font-weight:800;font-stretch:110%;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;transition:transform .15s,box-shadow .15s}
 .dudas:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
 .dudas svg{width:20px;height:20px;flex:none}
+@media (max-width:1299px){
+  .dudas{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}
+  .dudas svg{width:28px;height:28px}
+  .dudas .dt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
 .sheet-wrap{padding-bottom:110px}
 @media (prefers-reduced-motion:reduce){.dudas,.totop{transition:none}.dudas:hover,.totop:hover{transform:none}}
 .estado-in{padding:40px 20px 48px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
@@ -148,7 +174,6 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
 </head>
 <body>
 
-<div class="draft"><div class="wrap">Borrador de diseño: el formulario todavía no envía nada. Falta conectarlo a tu Google Drive.</div></div>
 
 <header>
   <div class="wrap nav">
@@ -163,11 +188,11 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
       <li><a href="#paso4"><b>4</b>Objetivo</a></li>
       <li><a href="#paso5"><b>5</b>Estilo</a></li>
       <li><a href="#paso6"><b>6</b>Material</a></li>
-      <li><a href="#paso7"><b>7</b>Enviar</a></li>
+      <li><a href="#paso7"><b>7</b>Detalles</a></li>
     </ol></div>
   </nav>
 </header>
-<a class="dudas" href="https://wa.me/5492233040480?text=Hola%20Gabriel%2C%20estoy%20completando%20el%20formulario%20de%20Arranquemos%20y%20tengo%20una%20duda%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>¿Dudas? Escribime</a>
+<a class="dudas" href="https://wa.me/5492233040480?text=Hola%20Gabriel%2C%20estoy%20completando%20el%20formulario%20de%20Arranquemos%20y%20tengo%20una%20duda%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span class="dt">¿Dudas? Escribime</span></a>
 <a class="totop" href="#top" id="totop" aria-label="Volver arriba" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <main id="top">
@@ -175,13 +200,8 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
     <div class="wrap">
       <div class="hero-top"><span class="lbl">gabrielasa.com.ar/arranquemos</span><span class="lbl">Páginas web · Orden de trabajo</span></div>
       <h1>Arranquemos <br><span class="sticker">tu página</span></h1>
-      <p class="lead">Completá esta hoja una sola vez y subí tus fotos, videos y logo. <strong>Con todo junto en un lugar, arranco a trabajar sin idas y vueltas.</strong> Te lleva unos 15 minutos. Si algo no lo tenés, dejalo en blanco y lo vemos juntos.</p>
-      <ol class="steps">
-        <li><strong>Contame quién sos</strong>Tu negocio y cómo contactarte.</li>
-        <li><strong>Qué querés lograr</strong>Para qué va a servir la página.</li>
-        <li><strong>Cómo te imaginás</strong>Colores, estilo y webs que te gustan.</li>
-        <li><strong>Subí tu material</strong>Logo, fotos y videos.</li>
-      </ol>
+      <p class="lead">Completá esta hoja una sola vez y subí tus fotos, videos y logo. <strong>Con todo junto en un lugar, arranco a trabajar sin idas y vueltas.</strong> Si algo no lo tenés, dejalo en blanco y lo vemos juntos.</p>
+      <div class="arranque"><a class="btn go" href="#paso1">Empezar <span aria-hidden="true">→</span></a><span class="lbl">7 pasos · unos 15 minutos · se guarda solo mientras escribís</span></div>
     </div>
   </section>
 
@@ -192,11 +212,11 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
         <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
         <fieldset id="paso1">
-          <legend class="fs-h"><span class="n">1</span><h2>Vos y tu negocio</h2><p>Lo básico para saber con quién hablo y cómo te encuentro.</p></legend>
+          <legend class="fs-h"><span class="n">1</span><h2>Vos y tu negocio</h2><p>Lo básico para saber con quién hablo y cómo te encuentro. Lo único obligatorio está marcado con <span class="req">*</span>.</p></legend>
           <div class="grid">
             <div class="f"><label for="nombre">Tu nombre y apellido <span class="req">*</span></label><input id="nombre" name="nombre" type="text" required autocomplete="name"></div>
             <div class="f"><label for="negocio">Nombre del negocio o proyecto <span class="req">*</span></label><input id="negocio" name="negocio" type="text" required placeholder="Ej: Pizzería Telmita"></div>
-            <div class="f"><label for="rubro">Rubro <span class="req">*</span></label><input id="rubro" name="rubro" type="text" required placeholder="Ej: pizzería, mantenimiento de piletas, banda"></div>
+            <div class="f"><label for="rubro">Rubro</label><input id="rubro" name="rubro" type="text" placeholder="Ej: pizzería, piletas, banda"></div>
             <div class="f"><label for="ciudad">Ciudad y barrio</label><input id="ciudad" name="ciudad" type="text" placeholder="Ej: Mar del Plata, Centro"></div>
             <div class="f"><label for="wa">Tu WhatsApp <span class="req">*</span></label><input id="wa" name="whatsapp" type="tel" required autocomplete="tel" placeholder="223 000-0000"></div>
             <div class="f"><label for="mail">Tu email</label><input id="mail" name="email" type="email" autocomplete="email"></div>
@@ -207,14 +227,14 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
         <fieldset id="paso2">
           <legend class="fs-h"><span class="n">2</span><h2>Qué hacés</h2><p>Con esto escribo los textos de la página. Contalo como se lo contarías a un cliente.</p></legend>
           <div class="grid">
-            <div class="f full"><label for="frase">Tu negocio en una frase <span class="req">*</span></label><input id="frase" name="frase" type="text" required placeholder="Ej: Mantenimiento de piletas todo el año en Villa Carlos Paz"></div>
+            <div class="f full"><label for="frase">Tu negocio en una frase <span class="req">*</span></label><input id="frase" name="frase" type="text" required placeholder="Ej: Piletas impecables todo el año"></div>
             <div class="f full"><label for="historia">Tu historia</label><small>Desde cuándo existe, cómo empezó, quiénes están detrás.</small><textarea id="historia" name="historia"></textarea></div>
-            <div class="f full"><label for="servicios">Servicios o productos que ofrecés <span class="req">*</span></label><small>Uno por línea. Si querés mostrar precios, ponelos al lado.</small><textarea id="servicios" name="servicios" placeholder="Limpieza semanal&#10;Puesta a punto de temporada&#10;Venta de químicos"></textarea></div>
+            <div class="f full"><label for="servicios">Servicios o productos que ofrecés <span class="req">*</span></label><small>Uno por línea. Si querés mostrar precios, ponelos al lado.</small><textarea id="servicios" name="servicios" required placeholder="Limpieza semanal&#10;Puesta a punto de temporada&#10;Venta de químicos"></textarea></div>
             <div class="f"><label for="diferencial">¿Por qué te eligen a vos?</label><textarea id="diferencial" name="diferencial" placeholder="Lo que te diferencia de la competencia"></textarea></div>
             <div class="f"><label for="cliente">¿Quién es tu cliente?</label><textarea id="cliente" name="cliente" placeholder="Familias, comercios, turistas, jóvenes…"></textarea></div>
             <div class="f full"><label for="competencia">¿Hay otros negocios que hagan lo mismo que vos?</label><small>Nombrá alguno de la zona o que conozcas. No hace falta el link. Me sirve para que tu página se vea distinta.</small><input id="competencia" name="competencia" type="text" placeholder="Ej: la pizzería de la esquina, Piletas Sur"></div>
-            <div class="f full"><span class="q">¿Cómo le hablás a tus clientes?</span><small>Elegí la que más se parezca a cómo atendés todos los días.</small>
-              <div class="chips">
+            <div class="f full"><span class="q" id="q1">¿Cómo le hablás a tus clientes?</span><small>Elegí la que más se parezca a cómo atendés todos los días.</small>
+              <div class="chips" role="group" aria-labelledby="q1">
                 <label><input type="radio" name="tono" value="De vos, cercano"><span>De vos, como a un vecino</span></label>
                 <label><input type="radio" name="tono" value="De usted, respetuoso"><span>De usted, más respetuoso</span></label>
                 <label><input type="radio" name="tono" value="Canchero, con humor"><span>Canchero, con humor</span></label>
@@ -230,10 +250,10 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
             <div class="f"><label for="direccion">Dirección del local</label><input id="direccion" name="direccion" type="text" placeholder="Dejalo vacío si no tenés local"></div>
             <div class="f"><label for="maps">Link de Google Maps</label><input id="maps" name="maps" type="url" placeholder="https://maps.app.goo.gl/…"></div>
             <div class="f"><label for="horarios">Días y horarios</label><textarea id="horarios" name="horarios" style="min-height:72px" placeholder="Lun a vie 9 a 18 · Sáb 10 a 14"></textarea></div>
-            <div class="f"><label for="zona">Zona de trabajo o envíos</label><textarea id="zona" name="zona" style="min-height:72px" placeholder="Ej: solo Mar del Plata / envíos a todo el país"></textarea></div>
+            <div class="f"><label for="zona">Zona de trabajo o envíos <span class="req">*</span></label><textarea id="zona" name="zona" required style="min-height:72px" placeholder="Ej: solo Mar del Plata / envíos a todo el país"></textarea></div>
             <div class="f"><label for="wapub">WhatsApp para la página</label><small>Si es otro distinto al tuyo.</small><input id="wapub" name="whatsapp_publico" type="tel"></div>
-            <div class="f"><span class="q">Medios de pago</span>
-              <div class="chips">
+            <div class="f"><span class="q" id="q2">Medios de pago</span>
+              <div class="chips" role="group" aria-labelledby="q2">
                 <label><input type="checkbox" name="pagos" value="Efectivo"><span>Efectivo</span></label>
                 <label><input type="checkbox" name="pagos" value="Transferencia"><span>Transferencia</span></label>
                 <label><input type="checkbox" name="pagos" value="Mercado Pago"><span>Mercado Pago</span></label>
@@ -245,8 +265,8 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
 
         <fieldset id="paso4">
           <legend class="fs-h"><span class="n">4</span><h2>Para qué es la página</h2><p>Marcá todo lo que corresponda.</p></legend>
-          <div class="f"><span class="q">¿Qué querés que haga la gente cuando entra? <span class="req">*</span></span>
-            <div class="chips">
+          <div class="f"><span class="q" id="q3">¿Qué querés que haga la gente cuando entra?</span>
+            <div class="chips" role="group" aria-labelledby="q3">
               <label><input type="checkbox" name="objetivo" value="Escribir por WhatsApp"><span>Que me escriba por WhatsApp</span></label>
               <label><input type="checkbox" name="objetivo" value="Venir al local"><span>Que venga al local</span></label>
               <label><input type="checkbox" name="objetivo" value="Pedir presupuesto"><span>Que pida presupuesto</span></label>
@@ -255,8 +275,8 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
               <label><input type="checkbox" name="objetivo" value="Seguirme en redes"><span>Que me siga en redes</span></label>
             </div>
           </div>
-          <div class="f"><span class="q">Secciones que querés en la página</span>
-            <div class="chips">
+          <div class="f"><span class="q" id="q4">Secciones que querés en la página</span>
+            <div class="chips" role="group" aria-labelledby="q4">
               <label><input type="checkbox" name="secciones" value="Quiénes somos"><span>Quiénes somos</span></label>
               <label><input type="checkbox" name="secciones" value="Servicios / productos"><span>Servicios / productos</span></label>
               <label><input type="checkbox" name="secciones" value="Precios"><span>Precios</span></label>
@@ -273,8 +293,8 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
         <fieldset id="paso5">
           <legend class="fs-h"><span class="n">5</span><h2>Cómo te imaginás</h2><p>No hace falta que sepas de diseño. Con referencias me alcanza.</p></legend>
           <div class="grid">
-            <div class="f"><span class="q">¿Tenés logo?</span>
-              <div class="chips">
+            <div class="f"><span class="q" id="q5">¿Tenés logo?</span>
+              <div class="chips" role="group" aria-labelledby="q5">
                 <label><input type="radio" name="logo" value="Sí"><span>Sí</span></label>
                 <label><input type="radio" name="logo" value="No"><span>No</span></label>
                 <label><input type="radio" name="logo" value="Tengo pero no me gusta"><span>Tengo pero no me gusta</span></label>
@@ -282,8 +302,8 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
             </div>
             <div class="f"><label for="colores">Colores de tu marca</label><input id="colores" name="colores" type="text" placeholder="Ej: azul y blanco, o los del logo"></div>
             <div class="f full"><label for="sentir">Contame en 3 palabras cómo querés que se sienta alguien al entrar a tu página.</label><small>Por ejemplo: confianza, calidez, energía, lujo, rapidez, alegría.</small><input id="sentir" name="sensacion" type="text"></div>
-            <div class="f full"><span class="q">Estilo que te gusta</span>
-              <div class="chips">
+            <div class="f full"><span class="q" id="q6">Estilo que te gusta</span>
+              <div class="chips" role="group" aria-labelledby="q6">
                 <label><input type="checkbox" name="estilo" value="Moderno"><span>Moderno</span></label>
                 <label><input type="checkbox" name="estilo" value="Clásico"><span>Clásico</span></label>
                 <label><input type="checkbox" name="estilo" value="De barrio / cercano"><span>De barrio / cercano</span></label>
@@ -293,8 +313,8 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
                 <label><input type="checkbox" name="estilo" value="Minimalista"><span>Minimalista</span></label>
               </div>
             </div>
-            <div class="f full"><span class="q">¿Querés que la página tenga movimiento?</span>
-              <div class="chips">
+            <div class="f full"><span class="q" id="q7">¿Querés que la página tenga movimiento?</span>
+              <div class="chips" role="group" aria-labelledby="q7">
                 <label><input type="radio" name="movimiento" value="Tranquila, sin distracciones"><span>Tranquila, sin distracciones</span></label>
                 <label><input type="radio" name="movimiento" value="Con algunos detalles que se mueven"><span>Con algunos detalles que se mueven</span></label>
                 <label><input type="radio" name="movimiento" value="Con mucha animación, que impacte"><span>Con mucha animación, que impacte</span></label>
@@ -317,14 +337,14 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
               <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener"><b>Google Drive</b><span>Subí el video, tocá Compartir y copiá el link ↗</span></a>
               <a href="https://wetransfer.com/" target="_blank" rel="noopener"><b>WeTransfer</b><span>Elegí "Obtener enlace" en vez de email ↗</span></a>
             </div>
-            <input id="links" name="links_material" type="url" placeholder="https://drive.google.com/… o https://we.tl/…"></div>
+            <input id="links" name="links_material" type="url" placeholder="Pegá el link de Drive o WeTransfer"></div>
         </fieldset>
 
         <fieldset id="paso7">
           <legend class="fs-h"><span class="n">7</span><h2>Últimos detalles</h2><p>Para organizar los tiempos.</p></legend>
           <div class="grid">
-            <div class="f"><span class="q">¿Tenés dominio propio? (tunegocio.com.ar)</span>
-              <div class="chips">
+            <div class="f"><span class="q" id="q8">¿Tenés dominio propio? (tunegocio.com.ar)</span>
+              <div class="chips" role="group" aria-labelledby="q8">
                 <label><input type="radio" name="dominio" value="Sí"><span>Sí</span></label>
                 <label><input type="radio" name="dominio" value="No"><span>No</span></label>
                 <label><input type="radio" name="dominio" value="No sé"><span>No sé qué es</span></label>
@@ -375,7 +395,6 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
 
   var form=document.getElementById('brief');
   var msg=document.getElementById('msg');
-  if(ENDPOINT)document.querySelector('.draft').hidden=true;
   var req=Array.prototype.slice.call(form.querySelectorAll('[required]'));
   var bar=document.getElementById('bar'),pct=document.getElementById('pct');
   var track=['nombre','negocio','rubro','wa','frase','servicios','historia','redes','horarios','colores','sentir','primero','refs'];
@@ -389,6 +408,8 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
     bar.style.width=p+'%';pct.textContent=p+'% completo';
   }
   form.addEventListener('input',progress);
+  form.addEventListener('input',function(e){var f=e.target.closest('.f');if(f&&f.classList.contains('falta')&&(e.target.value.trim()||e.target.checked))f.classList.remove('falta');});
+  form.addEventListener('change',function(e){var f=e.target.closest('.f');if(f&&e.target.checked)f.classList.remove('falta');});
   form.addEventListener('change',progress);
 
   document.querySelectorAll('.drop').forEach(function(d){
@@ -404,17 +425,42 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
     });
   });
 
+  var enviarIgual=false;
+  function preguntas(){return Array.prototype.filter.call(form.querySelectorAll('fieldset .f'),function(f){return f.querySelector('input:not([type=file]),textarea');});}
+  function preguntasTotal(){return preguntas().length;}
+  function preguntasVacias(){
+    return preguntas().filter(function(f){
+      return !Array.prototype.some.call(f.querySelectorAll('input:not([type=file]),textarea'),function(el){
+        return (el.type==='checkbox'||el.type==='radio')?el.checked:el.value.trim()!=='';
+      });
+    });
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var missing=req.filter(function(el){return el.type==='checkbox'?!el.checked:!el.value.trim();});
-    if(!form.querySelector('[name=objetivo]:checked'))missing.push({labels:[{textContent:'Para qué es la página'}]});
+    var missing=req.filter(function(el){return !el.value.trim();});
+    form.querySelectorAll('.f.falta').forEach(function(f){f.classList.remove('falta');});
+    missing.forEach(function(el){
+      var f=el.closest('.f');f.classList.add('falta');
+      if(!f.querySelector('.aviso')){var a=document.createElement('span');a.className='aviso';a.textContent='Falta completar esto';f.appendChild(a);}
+    });
     if(missing.length){
-      msg.innerHTML='<strong>Faltan datos</strong>Completá los campos marcados con * para poder enviar.';
+      msg.innerHTML='<strong>Faltan datos</strong>'+(missing.length===1?'Te falta 1 dato obligatorio. Está marcado en rosa.':'Te faltan '+missing.length+' datos obligatorios. Están marcados en rosa.');
       msg.hidden=false;
-      var first=missing[0];if(first.focus)first.focus();
+      var first=missing[0];
+      first.closest('.f').scrollIntoView({block:'center',behavior:'smooth'});
+      setTimeout(function(){try{first.focus({preventScroll:true});}catch(e){}},350);
       return;
     }
     msg.hidden=true;
+    var vacias=preguntasVacias();
+    if(!enviarIgual&&vacias.length>preguntasTotal()/2){
+      msg.innerHTML='<strong>¿Enviás así?</strong>Te quedan '+vacias.length+' preguntas sin responder. No son obligatorias, pero cuantas más completes, mejor y más rápido sale tu página.'+
+        '<span class="msg-acc"><button type="button" class="btn sm" id="seguir">Seguir completando</button><button type="button" class="btn sm ghost" id="igual">Enviar igual</button></span>';
+      msg.hidden=false;
+      document.getElementById('seguir').onclick=function(){msg.hidden=true;vacias[0].scrollIntoView({block:'center',behavior:'smooth'});};
+      document.getElementById('igual').onclick=function(){enviarIgual=true;form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}));};
+      return;
+    }
     if(!ENDPOINT){
       msg.innerHTML='<strong>Falta conectar</strong>Todavía no está pegado el link de Google en el formulario.';
       msg.hidden=false;
