@@ -29,15 +29,24 @@ async function captura(w, ctxOpts, file) {
     await page.waitForTimeout(4500); // deja terminar animaciones de entrada, fuentes y la remera 3D
     final = page.url();
     title = await page.title();
-    await page.screenshot({ path: file, type: 'jpeg', quality: 82 });
+    // Se guarda en WebP (pesa cerca de la mitad que JPG). Playwright no saca WebP directo:
+    // se toma la captura y el mismo navegador la convierte.
+    const png = (await page.screenshot({ type: 'png' })).toString('base64');
+    const webp = await page.evaluate(async (b64) => {
+      const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
+      const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      return c.toDataURL('image/webp', 0.8).split(',')[1];
+    }, png);
+    writeFileSync(file, Buffer.from(webp, 'base64'));
   } catch (e) { error = String(e).slice(0, 300); }
   await ctx.close();
   return { status, final, title, error };
 }
 
 for (const w of webs) {
-  const pc = await captura(w, { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, `img/webs/${w.id}-pc.jpg`);
-  const cel = await captura(w, { ...devices['iPhone 13'], deviceScaleFactor: 2 }, `img/webs/${w.id}-cel.jpg`);
+  const pc = await captura(w, { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, `img/webs/${w.id}-pc.webp`);
+  const cel = await captura(w, { ...devices['iPhone 13'], deviceScaleFactor: 2 }, `img/webs/${w.id}-cel.webp`);
   informe.push({ id: w.id, url: w.url, pc, cel });
   console.log(w.id, pc.status, pc.final, pc.title, pc.error || '');
 }
