@@ -17,6 +17,9 @@
 <meta property="og:title" content="Gabriel Asa · Servicios para comercios">
 <meta property="og:description" content="Páginas web, Google Maps, estampados, vinilos de vidriera y reparación de PC. Un solo contacto para todo.">
 <meta name="theme-color" content="#07080a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://gabrielasa.com.ar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Caveat:wght@700&display=swap">
@@ -299,7 +302,12 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;
 .foot .fl{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem}
 @media (max-width:860px){.foot .fg{grid-template-columns:1fr 1fr}.foot .fb{grid-column:1/-1}}
 @media (max-width:460px){.foot .fg{grid-template-columns:1fr;gap:26px}}
+@media (max-width:640px){.foot .fc{gap:0}.foot .fc a,.foot .fc span{min-height:44px;display:flex;align-items:center}.foot .fk{margin-bottom:2px}}
+
+@media (max-width:640px){.fab{transition:opacity .3s,transform .3s}html:not(.bajo) .fab{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}}
+.ct-r a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Gabriel Asa · Servicios para comercios", "url": "https://gabrielasa.com.ar/", "image": "https://gabrielasa.com.ar/img/og-servicios.jpg", "description": "Páginas web, Google Maps, estampados, vinilos de vidriera y reparación de PC para comercios.", "telephone": "+54 9 223 304-0480", "email": "gabriel.asa.mdp@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Mar del Plata", "addressRegion": "Buenos Aires", "addressCountry": "AR"}, "areaServed": [{"@type": "City", "name": "Mar del Plata"}, {"@type": "Country", "name": "Argentina"}], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"}], "sameAs": ["https://www.instagram.com/gabriel.asa.comercial/"]}</script>
 </head>
 <body>
 
@@ -446,5 +454,6 @@ cards.forEach(function(c){c.addEventListener('click',function(){
   });
 })();
 </script>
+<script>(function(){var r=document.documentElement;function f(){r.classList.toggle("bajo",window.scrollY>window.innerHeight*.6)}window.addEventListener("scroll",f,{passive:true});f();})();</script>
 </body>
 </html>

@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /book/
 Disallow: /arranquemos/
+
+Sitemap: https://gabrielasa.com.ar/sitemap.xml

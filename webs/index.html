@@ -7,9 +7,16 @@
 <meta name="description" content="Portfolio de páginas web hechas por Gabriel Asa: cotizadores, guías, galerías, landings y webs de servicios. Pedí la tuya por WhatsApp.">
 <meta property="og:title" content="Webs que hice · Gabriel Asa">
 <meta property="og:description" content="Mirá las páginas web que hice, en la compu y en el celular.">
-<meta property="og:image" content="https://gabrielasa.com.ar/img/webs/marderock-pc.jpg">
+<meta property="og:image" content="https://gabrielasa.com.ar/img/og-webs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gabrielasa.com.ar/webs/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07080a">
 <link rel="canonical" href="https://gabrielasa.com.ar/webs/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Caveat:wght@700&display=swap">
@@ -133,8 +140,6 @@ img{display:block;max-width:100%}
 .btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.32)}
 .btn-ghost{border:1px solid rgba(255,255,255,.22);color:var(--fg)}
 .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.5)}
-.foot{position:relative;z-index:2;border-top:1px solid var(--line);padding-block:22px 40px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.foot a:hover{color:var(--fg)}
 
 .fab{position:fixed;z-index:20;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:pulse 2.8s ease-out infinite;transition:transform .2s}
 .fab svg{width:32px;height:32px}
@@ -152,6 +157,22 @@ img{display:block;max-width:100%}
 .totop svg{width:18px;height:18px}
 .totop:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)}
 @media (prefers-reduced-motion:reduce){.totop{transition:none}}
+/* Pie de página: el mismo de la página principal */
+.foot{position:relative;z-index:2;border-top:1px solid var(--line);padding-block:44px 110px;color:var(--muted);font-size:.92rem}
+.foot .fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot .fb .brand{color:var(--fg)}
+.foot .fb p{margin-top:12px;max-width:34ch}
+.foot .fc{display:flex;flex-direction:column;gap:9px;min-width:0}
+.foot .fk{font-stretch:125%;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--fg);margin-bottom:4px}
+.foot .fc a{overflow-wrap:anywhere;transition:color .2s}
+.foot .fc a:hover{color:var(--fg)}
+.foot .fig{display:inline-flex;align-items:center;gap:8px}.foot .fig svg{width:20px;height:20px;color:#e1306c;flex:none}
+.foot .fl{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem}
+@media (max-width:860px){.foot .fg{grid-template-columns:1fr 1fr}.foot .fb{grid-column:1/-1}}
+@media (max-width:460px){.foot .fg{grid-template-columns:1fr;gap:26px}}
+@media (max-width:640px){.foot .fc{gap:0}.foot .fc a,.foot .fc span{min-height:44px;display:flex;align-items:center}.foot .fk{margin-bottom:2px}}
+
+@media (max-width:640px){.fab{transition:opacity .3s,transform .3s}html:not(.bajo) .fab{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}}
 </style>
 </head>
 <body>
@@ -162,7 +183,7 @@ img{display:block;max-width:100%}
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href="/"><i aria-hidden="true"><b style="background:var(--web)"></b><b style="background:var(--maps)"></b><b style="background:var(--remeras)"></b><b style="background:var(--vinilo)"></b><b style="background:var(--pc)"></b></i>Gabriel Asa</a>
-      <nav class="pill" aria-label="Secciones"><a href="/">Servicios</a><a class="on" href="/webs/" aria-current="page">Webs</a><a href="/precios-web/">Precios web</a><a href="#pedir">Pedir la tuya</a></nav>
+      <nav class="pill" aria-label="Secciones"><a href="/">Servicios</a><a class="on" href="/webs/" aria-current="page">Webs</a><a href="/precios-web/">Precios web</a></nav>
     </div>
   </header>
 
@@ -322,7 +343,20 @@ img{display:block;max-width:100%}
     </div>
   </section>
 
-  <footer class="wrap foot"><span>Gabriel Asa · Mar del Plata</span><a href="/">Ver todos mis servicios →</a></footer>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="fg">
+        <div class="fb">
+          <a class="brand" href="/"><i aria-hidden="true"><b style="background:var(--web)"></b><b style="background:var(--maps)"></b><b style="background:var(--remeras)"></b><b style="background:var(--vinilo)"></b><b style="background:var(--pc)"></b></i>Gabriel Asa</a>
+          <p>Servicios para comercios y emprendimientos. Desde Mar del Plata a toda la Argentina.</p>
+        </div>
+        <nav class="fc" aria-label="Secciones del sitio"><p class="fk">Secciones</p><a href="/#servicios">Servicios</a><a href="/#trabajos">Trabajos</a><a href="/webs/">Mis webs</a><a href="/precios-web/">Precios web</a></nav>
+        <div class="fc"><p class="fk">Contacto</p><a href="https://wa.me/5492233040480?text=Hola%20Gabriel%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp 223 3040-480</a><a href="mailto:gabriel.asa.mdp@gmail.com">gabriel.asa.mdp@gmail.com</a><span>Lunes a viernes, de 10 a 18 hs</span></div>
+        <div class="fc"><p class="fk">Instagram</p><a class="fig" href="https://www.instagram.com/gabriel.asa.comercial/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@gabriel.asa.comercial</a></div>
+      </div>
+      <p class="fl">© 2026 Gabriel Asa · Mar del Plata, Buenos Aires</p>
+    </div>
+  </footer>
 </div>
 
 <a class="totop" id="totop" href="#" aria-label="Volver arriba" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
@@ -336,5 +370,6 @@ img{display:block;max-width:100%}
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 })();</script>
 <script>(function(){var b=document.getElementById('totop');function f(){b.hidden=window.scrollY<300;}window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});})();</script>
+<script>(function(){var r=document.documentElement;function f(){r.classList.toggle("bajo",window.scrollY>window.innerHeight*.6)}window.addEventListener("scroll",f,{passive:true});f();})();</script>
 </body>
 </html>
