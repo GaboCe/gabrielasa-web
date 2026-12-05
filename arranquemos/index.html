@@ -39,7 +39,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
 p{margin:0}
 .wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.lbl{font-stretch:125%;font-weight:700;font-size:.8125rem;text-transform:uppercase;letter-spacing:.08em}
+.lbl{font-weight:600;font-size:.875rem;letter-spacing:0}
 :focus-visible{outline:2px solid var(--web);outline-offset:3px}
 
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
@@ -57,9 +57,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .lead{font-size:1.15rem;color:var(--muted);max-width:56ch;margin-top:26px}
 .lead strong{color:var(--fg);font-weight:600}
 .arranque{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
-.arranque .lbl{color:var(--muted);font-size:.75rem}
+.arranque .lbl{color:var(--muted);font-size:.95rem;font-weight:500}
 .btn.go{background:var(--web);border-color:var(--web);color:var(--ink);text-decoration:none}
-.btn.go:hover{box-shadow:3px 3px 0 var(--fg)}
+.btn.go:hover{background:#ff6ba1;border-color:#ff6ba1}
 .steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
 .steps li{counter-increment:s;display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--rule);padding-top:18px;color:var(--muted);font-size:.92rem}
 .steps li::before{content:counter(s);font-family:var(--display);font-size:2rem;line-height:1;color:var(--web)}
@@ -102,7 +102,8 @@ input::placeholder,textarea::placeholder{color:#686d76}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
 .chips span{display:inline-block;border:2px solid var(--ink);padding:7px 12px;font-weight:700;font-size:.85rem;background:var(--paper-2);transition:background .15s,transform .15s}
-.chips input:checked + span{background:var(--web);transform:rotate(-1.5deg)}
+.chips input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips input:checked + span::before{content:"✓ ";color:var(--web)}
 .chips input:focus-visible + span{outline:2px solid var(--web);outline-offset:3px}
 
 .drop{border:2px dashed var(--ink);background:var(--paper-2);padding:18px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;position:relative}
@@ -110,14 +111,14 @@ input::placeholder,textarea::placeholder{color:#686d76}
 .drop .t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .drop .t strong{font-family:var(--display);font-weight:400;font-size:1.3rem;text-transform:uppercase}
 .drop .t small{color:var(--ink-muted)}
-.drop .pick{background:var(--ink);color:var(--paper);font-weight:800;font-stretch:110%;text-transform:uppercase;font-size:.78rem;letter-spacing:.04em;padding:9px 14px}
+.drop .pick{background:var(--ink);color:var(--paper);font-weight:700;font-size:.9rem;padding:10px 16px}
 .drop.has{border-style:solid;border-color:var(--web)}
 .files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .files li{font-size:.78rem;background:var(--ink);color:var(--paper);padding:3px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ext a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:2px solid var(--ink);background:var(--paper-2);padding:12px 14px;transition:transform .15s,box-shadow .15s;min-width:0}
-.ext a:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--web)}
+.ext a:hover{border-color:var(--web);background:#fff}
 .ext b{font-family:var(--display);font-weight:400;font-size:1.25rem;text-transform:uppercase}
 .ext span{font-size:.8rem;color:var(--ink-muted)}
 @media (max-width:520px){.ext{grid-template-columns:1fr}}
@@ -126,12 +127,14 @@ input::placeholder,textarea::placeholder{color:#686d76}
 
 .send{padding:28px 20px;display:flex;justify-content:flex-end}
 .send p{color:var(--ink-muted);font-size:.9rem;max-width:48ch}
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-stretch:110%;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1rem;padding:16px 24px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--web)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-stretch:105%;font-weight:700;letter-spacing:0;font-size:1.05rem;padding:16px 24px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{background:#26292f;border-color:#26292f}
+.btn:active{transform:translateY(1px)}
 .msg{margin:0 20px 24px;border:3px solid var(--web);padding:16px 18px;font-weight:600}
 .msg-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn.sm{padding:11px 16px;font-size:.85rem}
 .btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--paper-2);border-color:var(--ink)}
 .msg strong{font-family:var(--display);font-weight:400;font-size:1.4rem;text-transform:uppercase;display:block;color:var(--web)}
 
 .pasos{border-top:1px solid var(--rule);background:var(--ink-2)}
@@ -147,10 +150,10 @@ input::placeholder,textarea::placeholder{color:#686d76}
 @media (max-width:560px){.pasos a{padding:9px 10px;font-size:.78rem}}
 fieldset{scroll-margin-top:120px}
 .totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;width:48px;height:48px;display:grid;place-items:center;background:var(--ink);color:var(--fg);border:2px solid var(--fg);text-decoration:none;transition:transform .15s,box-shadow .15s}
-.totop:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--web)}
+.totop:hover{border-color:var(--web);color:var(--web)}
 .totop svg{width:22px;height:22px}
-.dudas{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;background:var(--wa);color:#04140a;border:2px solid var(--ink);font-weight:800;font-stretch:110%;font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.dudas:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
+.dudas{position:fixed;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;background:var(--wa);color:#04140a;border:2px solid var(--ink);font-weight:800;font-size:.95rem;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.dudas:hover{background:#3be07f}
 .dudas svg{width:20px;height:20px;flex:none}
 @media (max-width:1299px){
   .dudas{width:56px;height:56px;padding:0;justify-content:center;border-radius:50%}
@@ -198,17 +201,17 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="hero-top"><span class="lbl">gabrielasa.com.ar/arranquemos</span><span class="lbl">Páginas web · Orden de trabajo</span></div>
+      <div class="hero-top"><span class="lbl">Orden de trabajo para tu página web</span><span class="lbl" id="hoy"></span></div>
       <h1>Arranquemos <br><span class="sticker">tu página</span></h1>
       <p class="lead">Completá esta hoja una sola vez y subí tus fotos, videos y logo. <strong>Con todo junto en un lugar, arranco a trabajar sin idas y vueltas.</strong> Si algo no lo tenés, dejalo en blanco y lo vemos juntos.</p>
-      <div class="arranque"><a class="btn go" href="#paso1">Empezar <span aria-hidden="true">→</span></a><span class="lbl">7 pasos · unos 15 minutos · se guarda solo mientras escribís</span></div>
+      <div class="arranque"><a class="btn go" href="#paso1">Empezar</a><span class="lbl">Son 7 pasos y unos 15 minutos. Lo que escribís se guarda solo.</span></div>
     </div>
   </section>
 
   <div class="sheet-wrap">
     <div class="wrap">
       <form class="sheet" id="brief" novalidate>
-        <div class="sheet-top"><span class="lbl">Orden de trabajo · Página web</span><span class="lbl" id="pct">0% completo</span></div>
+        <div class="sheet-top"><span class="lbl">Tu página web</span><span class="lbl" id="pct">0% completo</span></div>
         <div class="progress" aria-hidden="true"><i id="bar"></i></div>
 
         <fieldset id="paso1">
@@ -357,7 +360,7 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
         </fieldset>
 
         <div class="send">
-                    <button class="btn" type="submit">Enviar mi información →</button>
+                    <button class="btn" type="submit">Enviar mi información</button>
         </div>
         <div class="msg" id="msg" role="status" hidden></div>
       </form>
@@ -373,7 +376,7 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
       </div>
 
       <div class="sheet estado" id="recibido" hidden>
-        <div class="sheet-top"><span class="lbl">Orden de trabajo · Recibida</span><span class="lbl">✓</span></div>
+        <div class="sheet-top"><span class="lbl">Orden de trabajo recibida</span><span class="lbl"></span></div>
         <div class="estado-in">
           <span class="sello">Recibido</span>
           <h2 id="ok-nombre">¡Listo!</h2>
@@ -393,6 +396,7 @@ footer .bars{display:flex;gap:3px}footer .bars b{width:22px;height:4px;display:b
   /* PEGÁ ACÁ el link de la aplicación web de Google (termina en /exec) */
   var ENDPOINT='https://script.google.com/macros/s/AKfycbxypWBwt8iBll2__VD4FE3Xcn3TuRk_RfVk3XSGVaKS474TubfnthG2PNlKMoJ1V4om/exec';
 
+  try{document.getElementById('hoy').textContent=new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
   var form=document.getElementById('brief');
   var msg=document.getElementById('msg');
   var req=Array.prototype.slice.call(form.querySelectorAll('[required]'));
