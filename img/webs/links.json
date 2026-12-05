@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-05T03:03:08.809Z",
+  "fecha": "2026-12-05T03:35:28.615Z",
   "webs": [
     {
       "id": "aires",
@@ -7,13 +7,13 @@
       "pc": {
         "status": 200,
         "final": "https://aires.gabrielasa.com.ar/",
-        "title": "Remeras aires",
+        "title": "Remeras estampadas DTF en Mar del Plata | aires",
         "error": ""
       },
       "cel": {
         "status": 200,
         "final": "https://aires.gabrielasa.com.ar/",
-        "title": "Remeras aires",
+        "title": "Remeras estampadas DTF en Mar del Plata | aires",
         "error": ""
       }
     },
@@ -126,6 +126,22 @@
         "status": 200,
         "final": "https://la-juanita-rock.pages.dev/",
         "title": "La Juanita Rock and Punk",
+        "error": ""
+      }
+    },
+    {
+      "id": "book",
+      "url": "https://gabrielasa.com.ar/book/",
+      "pc": {
+        "status": 200,
+        "final": "https://gabrielasa.com.ar/book/",
+        "title": "Gabriel Asa",
+        "error": ""
+      },
+      "cel": {
+        "status": 200,
+        "final": "https://gabrielasa.com.ar/book/",
+        "title": "Gabriel Asa",
         "error": ""
       }
     }
