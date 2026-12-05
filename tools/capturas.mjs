@@ -13,6 +13,7 @@ const webs = [
   { id: 'lm',        url: 'https://lmservicios.pages.dev/' },
   { id: 'otramirada', url: 'https://otra-mirada.pages.dev/' },
   { id: 'lajuanita', url: 'https://la-juanita-rock.pages.dev/' },
+  { id: 'book',      url: 'https://gabrielasa.com.ar/book/' },
 ];
 
 mkdirSync('img/webs', { recursive: true });
