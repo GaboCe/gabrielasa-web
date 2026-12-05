@@ -306,6 +306,34 @@ button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;
 
 @media (max-width:640px){.fab{transition:opacity .3s,transform .3s}html:not(.bajo) .fab{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}}
 .ct-r a[href^="mailto:"]{display:inline-flex;align-items:center;min-height:44px}
+
+/* ===== Acabado sobrio (dic 2026): sin recursos típicos de IA, con las animaciones ===== */
+/* Fondo: dos luces lentas y tenues en vez de cinco manchas de colores; textura de grano fino */
+.aurora{filter:none}
+.aurora i{mix-blend-mode:normal;filter:blur(120px)}
+.aurora i:nth-child(1){opacity:.13}
+.aurora i:nth-child(2){opacity:.07}
+.aurora i:nth-child(n+3){display:none}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+/* Palabra manuscrita en un solo color, sin degradé */
+.scr,.hero h1 .scr{background:none!important;-webkit-text-fill-color:currentColor;color:var(--maps)!important}
+/* Menú y paneles: superficie sólida con filete fino, sin efecto vidrio */
+.pill{background:#101216;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:rgba(255,255,255,.1)}
+.totop{background:#121418;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ct{background:#0d0f12!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Etiquetas sin rayita decorativa y sin brillo neón */
+.eyebrow::after,.eyebrow::before{display:none!important}
+.eyebrow{letter-spacing:.12em}
+.eyebrow .dot{box-shadow:none}
+/* Botón de WhatsApp: el pulso queda, más lento y suave */
+.fab{animation-duration:4.5s}
+.ic{box-shadow:none;background:#0f1115}
+.ring{box-shadow:none;border-color:rgba(255,255,255,.14)}
+.ring::after{box-shadow:none}
+.float{background:#121418;backdrop-filter:none;-webkit-backdrop-filter:none}
+.card:hover{box-shadow:0 22px 44px -18px rgba(0,0,0,.85)}
+.btn:hover{box-shadow:none}
+.btn-wa:hover{box-shadow:none}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Gabriel Asa · Servicios para comercios", "url": "https://gabrielasa.com.ar/", "image": "https://gabrielasa.com.ar/img/og-servicios.jpg", "description": "Páginas web, Google Maps, estampados, vinilos de vidriera y reparación de PC para comercios.", "telephone": "+54 9 223 304-0480", "email": "gabriel.asa.mdp@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Mar del Plata", "addressRegion": "Buenos Aires", "addressCountry": "AR"}, "areaServed": [{"@type": "City", "name": "Mar del Plata"}, {"@type": "Country", "name": "Argentina"}], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"}], "sameAs": ["https://www.instagram.com/gabriel.asa.comercial/"]}</script>
 </head>
