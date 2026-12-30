@@ -8,7 +8,6 @@ const webs = [
   { id: 'aires',     url: 'https://aires.gabrielasa.com.ar/' },
   { id: 'marderock', url: 'https://marderock.com.ar/' },
   { id: 'fotos',     url: 'https://fotos.gabrielasa.com.ar/' },
-  { id: 'canciones', url: 'https://canciones.gabrielasa.com.ar/' },
   { id: 'aleperalta',url: 'https://gaboce.github.io/AlePeraltapagina/' },
   { id: 'lm',        url: 'https://lmservicios.pages.dev/' },
   { id: 'otramirada', url: 'https://otra-mirada.pages.dev/' },
